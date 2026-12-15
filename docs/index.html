@@ -280,11 +280,20 @@
     font-size:clamp(42px,7vw,78px); font-weight:700; margin:14px 0 4px; letter-spacing:-0.035em;
     line-height:1.04;
   }
-  .hero h1 .wm-en{ color:var(--accent); }
   .hero h1::after{
     content:""; display:block; width:74px; height:3px; margin-top:14px; border-radius:3px;
     background:linear-gradient(90deg, var(--accent), transparent);
   }
+  /* 워드마크: 왼쪽은 흰빛, 오른쪽 ALL은 샴페인 골드로 이어지는 그라데이션.
+     그라데이션을 지원하지 않는 화면에서는 글자색을 그대로 씁니다. */
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .hero h1{
+      background-image:linear-gradient(100deg, var(--text) 0%, var(--text) 40%, var(--accent) 64%, #F3DCA4 100%);
+      -webkit-background-clip:text; background-clip:text;
+      color:transparent;
+    }
+  }
+
   .hero .sub{
     font-size:clamp(15px,1.7vw,19px); color:var(--muted); max-width:40ch; margin-top:16px;
   }
